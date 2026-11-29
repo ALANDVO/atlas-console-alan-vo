@@ -1,6 +1,13 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.7.0 — work-in-progress checkpoint
+
+### Fixed
+- MarkdownRenderer escapeHtml now properly escapes HTML special characters to prevent XSS (was identity mapping no-op)
 
 Partial code published for continued development. Known issues: STATUS.md.
 

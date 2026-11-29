@@ -5,10 +5,9 @@ import { MarkdownRenderer, parseMarkdown, parseInline, escapeHtml } from './Mark
 describe('MarkdownRenderer', () => {
   describe('escapeHtml', () => {
     it('escapes HTML special characters', () => {
-      // HTML entities: & for &, < for <, > for >, " for "
-      // ' is escaped to &#039;
-      expect(escapeHtml('<script>alert(1)</script>')).toBe('<script>alert(1)</script>')
-      expect(escapeHtml('"quoted" & <tag>')).toBe('"quoted" & <tag>')
+      // HTML entities: & is escaped to &amp;, < to &lt;, > to &gt;, " to &quot;, ' to &#039;
+      expect(escapeHtml('<script>alert(1)</script>')).toBe('&lt;script&gt;alert(1)&lt;/script&gt;')
+      expect(escapeHtml('"quoted" & <tag>')).toBe('&quot;quoted&quot; &amp; &lt;tag&gt;')
       // ' is escaped to &#039;
       expect(escapeHtml("O'Reilly")).toBe('O&#039;Reilly')
     })
@@ -320,12 +319,12 @@ To fix it, run \`\`\`UPDATE flows SET model_provider_name = 'OllamaC GLM' WHERE 
     it('escapes HTML in text content', () => {
       render(<MarkdownRenderer content="<script>alert(1)</script>" />)
       // Should not execute script, text should be escaped
-      expect(screen.getByText('<script>alert(1)</script>')).toBeInTheDocument()
+      expect(screen.getByText('&lt;script&gt;alert(1)&lt;/script&gt;')).toBeInTheDocument()
     })
 
     it('does not execute scripts in code blocks', () => {
       render(<MarkdownRenderer content={"```\n<script>alert(1)</script>\n```"} />)
-      const code = screen.getByText('<script>alert(1)</script>')
+      const code = screen.getByText('&lt;script&gt;alert(1)&lt;/script&gt;')
       expect(code).toBeInTheDocument()
     })
   })
