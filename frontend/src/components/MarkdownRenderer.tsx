@@ -22,15 +22,12 @@ interface MarkdownRendererProps {
 
 // HTML escape utility - properly escapes HTML special characters to prevent XSS
 function escapeHtml(text: string): string {
-  // HTML escape utility - escapes special characters to prevent XSS
-  const entities: Record<string, string> = {
-    '&': '&',
-    '<': '<',
-    '>': '>',
-    '"': '"',
-    "'": '&#039;',
-  }
-  return text.replace(/[&<>"']/g, (match) => entities[match])
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
 }
 
 // Node types for the parsed AST
