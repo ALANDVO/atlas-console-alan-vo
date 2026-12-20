@@ -186,3 +186,26 @@ class TestResourceCRUD:
         names = {r.name for r in resources}
         assert "Search Me One" in names
         assert "Search Me Two" in names
+
+
+class TestResourceListPaginationEdgeCases:
+    """Edge case tests for paginated resource listing."""
+
+    async def test_list_resources_search_no_match(
+        self, async_session, resource_service
+    ):
+        """Test searching for a term that matches no resources."""
+        # Create some resources
+        await resource_service.create_resource(
+            name="Alpha Document", resource_type="note", created_by=1
+        )
+        await resource_service.create_resource(
+            name="Beta Document", resource_type="note", created_by=1
+        )
+        
+        # Search for term that matches nothing
+        resources, total = await resource_service.list_resources(
+            page=1, page_size=10, search="NonexistentTerm"
+        )
+        assert total == 0
+        assert len(resources) == 0
