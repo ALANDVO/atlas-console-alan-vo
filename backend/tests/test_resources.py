@@ -188,7 +188,9 @@ class TestResourceCRUD:
         assert "Search Me Two" in names
 
 
-class TestResourceListPaginationEdgeCases:
+
+
+
     """Edge case tests for paginated resource listing."""
 
     async def test_list_resources_search_no_match(

@@ -48,6 +48,7 @@ async def create_resource(
 async def list_resources(
     page: int = Query(1, ge=1, description="Page number"),
     page_size: int = Query(20, ge=1, le=100, description="Items per page"),
+    sort_by: str = Query(None, description="Sort by field: name, name_desc, size, size_desc, created_at, created_at_desc"),
     resource_type: Optional[ResourceType] = Query(None, description="Filter by type"),
     status: Optional[ResourceStatus] = Query(None, description="Filter by status"),
     search: Optional[str] = Query(None, description="Search in name/description"),
@@ -55,7 +56,7 @@ async def list_resources(
     current_user: ... = Depends(get_current_user),
     resource_service: ResourceService = Depends(get_resource_service),
 ) -> ResourceListResponse:
-    """List resources with pagination. Requires authentication."""
+    """List resources with pagination and sorting. Requires authentication."""
     resources, total = await resource_service.list_resources(
         page=page,
         page_size=page_size,
@@ -63,6 +64,7 @@ async def list_resources(
         status=status,
         search=search,
         tags=tags,
+        sort_by=sort_by,
     )
     pages = (total + page_size - 1) // page_size if total > 0 else 0
     return ResourceListResponse(

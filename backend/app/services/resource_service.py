@@ -56,6 +56,7 @@ class ResourceService:
         status: Optional[ResourceStatus] = None,
         search: Optional[str] = None,
         tags: Optional[str] = None,
+        sort_by: Optional[str] = None,
     ) -> Tuple[List[Resource], int]:
         """List resources with pagination and filters.
 
@@ -84,6 +85,18 @@ class ResourceService:
         if tags is not None:
             query = query.where(Resource.tags.ilike(f"%{tags}%"))
             count_query = count_query.where(Resource.tags.ilike(f"%{tags}%"))
+
+        # Apply sorting
+        sort_map = {
+            "name": Resource.name.asc(),
+            "name_desc": Resource.name.desc(),
+            "size": Resource.size.asc(),
+            "size_desc": Resource.size.desc(),
+            "created_at": Resource.created_at.asc(),
+            "created_at_desc": Resource.created_at.desc(),
+        }
+        if sort_by is not None and sort_by in sort_map:
+            query = query.order_by(sort_map[sort_by])
 
         # Get total count first
         total_result = await self.session.execute(count_query)
